@@ -1,0 +1,597 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Magdy Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cairo&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Cinzel', serif;
+  background:
+    linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),
+    url("images/back.jpeg");
+  background-size:cover;
+  background-attachment:fixed;
+  color:white;
+  min-height:100vh;
+  padding-top:90px;
+}
+
+body[dir="rtl"]{
+  direction:rtl;
+  font-family:'Cairo', sans-serif;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.6);
+  z-index:1000;
+}
+body[dir="rtl"] nav{
+  flex-direction:row-reverse;
+}
+
+.logo img{
+  height:60px;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+body[dir="rtl"] .nav-links{
+  flex-direction:row-reverse;
+}
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  position:relative;
+}
+.nav-links a:hover{
+  color: #ff8f17;
+  transition: ease 0.3s;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:#ff8f17;
+  transition:.3s;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after{
+  width:100%;
+}
+
+.cart-box{
+  position:relative;
+}
+#nav-cart{
+  position:relative;
+  font-size:22px;
+}
+#cart-count{
+  position:absolute;
+  top:-8px;
+  right:-12px;
+  background:#ff8f17;
+  color:black;
+  font-size:12px;
+  font-weight:bold;
+  padding:3px 7px;
+  border-radius:50%;
+  min-width:20px;
+  text-align:center;
+}
+
+button{
+  background:#ff8f17;
+  border:none;
+  padding:8px 15px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.title{
+  text-align:center;
+  margin:40px 0;
+}
+.title h1{
+  color:#ff8f17;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:0 40px 40px;
+}
+
+.card{
+  background:#1a1a1a;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 15px #ff8f17;
+}
+.card img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+}
+.card-content{
+  padding:15px;
+}
+.card-content h3{
+  color:#ff8f17;
+}
+.price{
+  margin:10px 0;
+  font-weight:bold;
+}
+body[dir="rtl"] .card-content{
+  text-align:right;
+}
+
+#toast {
+  visibility: hidden;
+  min-width: 250px;
+  background-color: #ff8f17;
+  color: black;
+  text-align: center;
+  border-radius: 6px;
+  padding: 12px;
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  font-weight:bold;
+  font-size: 14px;
+}
+#toast.show{
+  visibility: visible;
+  animation: fadein 0.5s, fadeout 0.5s 2s;
+}
+@keyframes fadein {
+  from {bottom: 0; opacity: 0;}
+  to {bottom: 30px; opacity: 1;}
+}
+@keyframes fadeout {
+  from {bottom: 30px; opacity: 1;}
+  to {bottom: 0; opacity: 0;}
+}
+
+@media(max-width:600px){
+  nav{
+    padding:10px 20px;
+  }
+  .products{
+    padding:0 20px 20px;
+    gap:15px;
+  }
+  .card img{
+    height:250px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="logo-removebg-preview.png" alt="Magdy Store Logo">
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="magdy.html" id="nav-home">Home</a></li>
+    <li><a href="products.html" class="active" id="nav-products">Products</a></li>
+    <li class="cart-box">
+      <a href="cart.html" id="nav-cart">🛒<span id="cart-count">0</span></a>
+    </li>
+  </ul>
+
+  <button onclick="toggleLanguage()" id="lang-btn">AR</button>
+</nav>
+
+<div class="title">
+  <h1 id="title">Pharaonic Collection</h1>
+</div>
+
+<section class="products">
+  <div class="card">
+    <img src="images/mask.jpeg" alt="Tutankhamun Mask">
+    <div class="card-content">
+      <h3 class="p-name">Tutankhamun Mask</h3>
+      <p class="p-desc">Ancient royal mask of King Tut.</p>
+      <div class="price">$120</div>
+      <button onclick="addToCart(0)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="images/two.jpeg" alt="Horus Statue">
+    <div class="card-content">
+      <h3 class="p-name">Horus Statue</h3>
+      <p class="p-desc">Symbol of protection and power.</p>
+      <div class="price">$150</div>
+      <button onclick="addToCart(1)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="images/three.jpeg" alt="Thoth Statue">
+    <div class="card-content">
+      <h3 class="p-name">Thoth Statue</h3>
+      <p class="p-desc">God of wisdom and writing.</p>
+      <div class="price">$130</div>
+      <button onclick="addToCart(2)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast">Added to cart</div>
+
+<script>
+const products = [
+  {nameEN:"Tutankhamun Mask", nameAR:"قناع توت عنخ آمون", descEN:"Ancient royal mask of King Tut.", descAR:"قناع ملكي أثري", price:120},
+  {nameEN:"Horus Statue", nameAR:"تمثال حورس", descEN:"Symbol of protection and power.", descAR:"رمز الحماية", price:150},
+  {nameEN:"Thoth Statue", nameAR:"تمثال تحوت", descEN:"God of wisdom and writing.", descAR:"إله الحكمة", price:130},
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+updateCart();
+
+function updateCart(){
+  let count = cart.reduce((sum,i)=>sum+i.quantity,0);
+  document.getElementById("cart-count").textContent = count;
+}
+
+function addToCart(index){
+  const product = products[index];
+  let item = cart.find(i=>i.name===product.nameEN);
+  if(item){
+    item.quantity++;
+  } else{
+    cart.push({name:product.nameEN, price:product.price, quantity:1});
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCart();
+  showToast("Added to cart");
+}
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.className = "show";
+  setTimeout(()=>{toast.className = toast.className.replace("show","");},2500);
+}
+
+let isArabic=false;
+function toggleLanguage(){
+  isArabic = !isArabic;
+  document.body.dir = isArabic ? "rtl" : "ltr";
+  document.getElementById("lang-btn").innerText = isArabic ? "EN" : "AR";
+  document.getElementById("title").innerText = isArabic ? "المجموعة الفرعونية" : "Pharaonic Collection";
+  document.getElementById("nav-home").innerText = isArabic ? "الرئيسية" : "Home";
+  document.getElementById("nav-products").innerText = isArabic ? "المنتجات" : "Products";
+  document.getElementById("nav-cart").innerHTML = isArabic ? "🛒<span id='cart-count'>"+cart.reduce((sum,i)=>sum+i.quantity,0)+"</span>" : "🛒<span id='cart-count'>"+cart.reduce((sum,i)=>sum+i.quantity,0)+"</span>";
+
+  document.querySelectorAll(".card").forEach((card,index)=>{
+    card.querySelector(".p-name").innerText = isArabic ? products[index].nameAR : products[index].nameEN;
+    card.querySelector(".p-desc").innerText = isArabic ? products[index].descAR : products[index].descEN;
+  });
+}
+</script>
+
+</body>
+</html>-->
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Magdy Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cairo&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Cinzel', serif;
+  background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),url("images/back.jpeg");
+  background-size:cover;
+  background-attachment:fixed;
+  color:white;
+  min-height:100vh;
+  padding-top:90px;
+}
+
+body[dir="rtl"]{
+  direction:rtl;
+  font-family:'Cairo', sans-serif;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.6);
+  z-index:1000;
+}
+
+.logo img{height:60px;}
+
+.nav-links{display:flex;gap:30px;list-style:none;}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  position:relative;
+}
+
+.nav-links a:hover{color:#ff8f17;}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:#ff8f17;
+  transition:.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{width:100%;}
+
+#nav-cart{font-size:22px;position:relative;}
+
+#cart-count{
+  position:absolute;
+  top:-8px;
+  right:-12px;
+  background:#ff8f17;
+  color:black;
+  font-size:12px;
+  font-weight:bold;
+  padding:3px 7px;
+  border-radius:50%;
+}
+
+button{
+  background:#ff8f17;
+  border:none;
+  padding:8px 15px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.title{text-align:center;margin:40px 0;}
+.title h1{color:#ff8f17;}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:0 40px 40px;
+}
+
+.card{
+  background:#1a1a1a;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 15px #ff8f17;
+}
+
+.card img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+}
+
+.card-content{padding:15px;}
+.card-content h3{color:#ff8f17;}
+.price{margin:10px 0;font-weight:bold;}
+
+#toast{
+  visibility:hidden;
+  min-width:250px;
+  background:#ff8f17;
+  color:black;
+  text-align:center;
+  border-radius:6px;
+  padding:12px;
+  position:fixed;
+  left:50%;
+  bottom:30px;
+  transform:translateX(-50%);
+}
+
+#toast.show{visibility:visible;}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="logo-removebg-preview.png">
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="magdy.html">Home</a></li>
+    <li><a href="products.html" class="active">Products</a></li>
+    <li>
+      <a href="cart.html" id="nav-cart">🛒<span id="cart-count">0</span></a>
+    </li>
+  </ul>
+
+  <button onclick="toggleLanguage()" id="lang-btn">AR</button>
+</nav>
+
+<div class="title">
+  <h1 id="title">Pharaonic Collection</h1>
+</div>
+
+<section class="products" id="products-container"></section>
+
+<div id="toast">Added to cart</div>
+
+
+<script>
+
+const products = [
+  {id:1,nameEN:"Tutankhamun Mask",nameAR:"قناع توت",descEN:"Ancient royal mask",descAR:"قناع أثري",price:120,image:"images/mask.jpeg"},
+  {id:2,nameEN:"Horus Statue",nameAR:"تمثال حورس",descEN:"Symbol of power",descAR:"رمز القوة",price:150,image:"images/two.jpeg"},
+  {id:3,nameEN:"Thoth Statue",nameAR:"تمثال تحوت",descEN:"God of wisdom",descAR:"إله الحكمة",price:130,image:"images/three.jpeg"},
+  {id:4,nameEN:"Osiris Statue",nameAR:"تمثال أوزيرس",descEN:"God of the afterlife",descAR:"إله الحياة الآخرة",price:160,image:"images/4.jpeg"},
+  {id:5,nameEN:"Anubis Statue",nameAR:"تمثال أنوبيس",descEN:"God of mummification",descAR:"إله التحنيط",price:140,image:"images/5.jpeg"},
+  {id:6,nameEN:"Bastet Statue",nameAR:"تمثال باستت",descEN:"Goddess of home and fertility",descAR:"إلهة المنزل والخصوبة",price:110,image:"images/6.jpeg"},
+  {id:7,nameEN:"Ra Statue",nameAR:"تمثال رع",descEN:"Sun god",descAR:"إله الشمس",price:170,image:"images/7.jpeg"},
+  {id:8,nameEN:"Isis Statue",nameAR:"تمثال إيزيس",descEN:"Goddess of magic and motherhood",descAR:"إلهة السحر والأمومة",price:130,image:"images/8.jpeg"},
+  {id:9,nameEN:"Sekhmet Statue",nameAR:"تمثال سخمت",descEN:"Goddess of war and healing",descAR:"إلهة الحرب والشفاء",price:150,image:"images/9.jpeg"},
+  {id:10,nameEN:"Hathor Statue",nameAR:"تمثال حتحور",descEN:"Goddess of love and joy",descAR:"إلهة الحب والفرح",price:120,image:"images/10.jpeg"},
+  {id:11,nameEN:"Sobek Statue",nameAR:"تمثال سوبك",descEN:"God of the Nile and crocodiles",descAR:"إله النيل والتماسيح",price:140,image:"images/11.jpeg"},
+  {id:12,nameEN:"Ptah Statue",nameAR:"تمثال بتاح",descEN:"God of craftsmen and architects",descAR:"إله الحرفيين والمهندسين",price:130,image:"images/12.jpeg"},
+  {id:13,nameEN:"Nephthys Statue",nameAR:"تمثال نفثيس",descEN:"Goddess of mourning and night",descAR:"إلهة الحداد والليل",price:110,image:"images/13.jpeg"},
+  {id:14,nameEN:"Khnum Statue",nameAR:"تمثال خنوم",descEN:"God of the source of the Nile",descAR:"إله مصدر النيل",price:150,image:"images/14.jpeg"},
+  {id:15,nameEN:"Tefnut Statue",nameAR:"تمثال تفنوت",descEN:"Goddess of moisture and rain",descAR:"إلهة الرطوبة والمطر",price:120,image:"images/15.jpeg"},
+  {id:16,nameEN:"Shu Statue",nameAR:"تمثال شو",descEN:"God of air and light",descAR:"إله الهواء والنور",price:130,image:"images/16.jpeg"},
+  {id:17,nameEN:"Geb Statue",nameAR:"تمثال جب",descEN:"God of the earth",descAR:"إله الأرض",price:140,image:"images/17.jpeg"},
+  {id:18,nameEN:"Nut Statue",nameAR:"تمثال نوت",descEN:"Goddess of the sky",descAR:"إلهة السماء",price:130,image:"images/18.jpeg"},
+  {id:19,nameEN:"Amun Statue",nameAR:"تمثال آمون",descEN:"King of the gods",descAR:"ملك الآلهة",price:160,image:"images/19.jpeg"},
+  {id:20,nameEN:"Ma'at Statue",nameAR:"تمثال ماعت",descEN:"Goddess of truth and justice",descAR:"إلهة الحقيقة والعدالة",price:120,image:"images/20.jpeg"},
+
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let isArabic = JSON.parse(localStorage.getItem("lang")) || false;
+
+function renderProducts(){
+  const container = document.getElementById("products-container");
+  container.innerHTML = "";
+
+  products.forEach((p,index)=>{
+    container.innerHTML += `
+      <div class="card">
+        <a href="one.html"><img src="${p.image}"></a>
+        <div class="card-content">
+          <h3>${isArabic ? p.nameAR : p.nameEN}</h3>
+          <p>${isArabic ? p.descAR : p.descEN}</p>
+          <div class="price">$${p.price}</div>
+          <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  let item = cart.find(i=>i.id===id);
+
+  if(item){
+    item.quantity++;
+  }else{
+    cart.push({id:product.id,name:product.nameEN,price:product.price,image:product.image,quantity:1});
+  }
+
+  localStorage.setItem("cart",JSON.stringify(cart));
+  updateCart();
+  showToast();
+}
+
+function updateCart(){
+  let count = cart.reduce((sum,i)=>sum+i.quantity,0);
+  document.getElementById("cart-count").textContent = count;
+}
+
+function showToast(){
+  const toast = document.getElementById("toast");
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2000);
+}
+
+function toggleLanguage(){
+  isArabic = !isArabic;
+  localStorage.setItem("lang",JSON.stringify(isArabic));
+  document.body.dir = isArabic ? "rtl" : "ltr";
+  document.getElementById("lang-btn").innerText = isArabic ? "EN" : "AR";
+  document.getElementById("title").innerText = isArabic ? "المجموعة الفرعونية" : "Pharaonic Collection";
+  renderProducts();
+}
+
+// INIT
+renderProducts();
+updateCart();
+document.body.dir = isArabic ? "rtl" : "ltr";
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

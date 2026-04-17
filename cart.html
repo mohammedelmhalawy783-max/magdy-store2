@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - Magdy Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cairo&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Cinzel', serif;
+  background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),url("images/back.jpeg");
+  background-size:cover;
+  color:white;
+  min-height:100vh;
+  padding:100px 20px;
+}
+
+body[dir="rtl"]{direction:rtl;font-family:'Cairo', sans-serif;}
+
+h1{text-align:center;color:#ff8f17;margin-bottom:30px;}
+
+.cart-container{max-width:900px;margin:auto;}
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#1a1a1a;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+
+.cart-left img{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.cart-middle{flex:1;text-align:center;}
+
+.cart-middle h3{color:#ff8f17;margin-bottom:5px;}
+
+.quantity-controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:5px;
+}
+
+.quantity-controls button{
+  padding:4px 10px;
+  background:#ff8f17;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.cart-right{text-align:right;font-weight:bold;}
+
+.remove-btn{
+  margin-top:8px;
+  background:#ff8f17;
+  color:white;
+  border:none;
+  padding:5px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.total{
+  text-align:center;
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.checkout-btn{
+  display:block;
+  color: #ffffff;
+  margin:30px auto;
+  padding:12px 25px;
+  font-size:16px;
+  background:#ff8f17;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+.checkout-btn:hover{
+  background-color: #f3942f;
+  transition: ease 0.3s;
+  transform: scale(1.08);
+  border-radius: 20px;
+}
+
+.empty{text-align:center;margin-top:40px;color:#ccc;}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Your Cart</h1>
+
+<div class="cart-container" id="cart-container"></div>
+
+<div class="total" id="total"></div>
+
+<button class="checkout-btn" onclick="checkout()" id="checkout-btn">Checkout</button>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let isArabic = JSON.parse(localStorage.getItem("lang")) || false;
+
+document.body.dir = isArabic ? "rtl" : "ltr";
+document.getElementById("title").innerText = isArabic ? "سلة المشتريات" : "Your Cart";
+document.getElementById("checkout-btn").innerText = isArabic ? "الدفع" : "Checkout";
+
+function renderCart(){
+  const container = document.getElementById("cart-container");
+  container.innerHTML = "";
+
+  if(cart.length === 0){
+    container.innerHTML = `<div class="empty">${isArabic ? "السلة فارغة" : "Cart is empty"}</div>`;
+    document.getElementById("total").innerText = "";
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach(item=>{
+    total += item.price * item.quantity;
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <div class="cart-left">
+          <img src="${item.image}">
+        </div>
+
+        <div class="cart-middle">
+          <h3>${item.name}</h3>
+          <div class="quantity-controls">
+            <button onclick="changeQty(${item.id},-1)">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQty(${item.id},1)">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${item.id})">${isArabic ? "حذف" : "Remove"}</button>
+        </div>
+
+        <div class="cart-right">
+          $${item.price * item.quantity}
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText = (isArabic ? "الإجمالي: " : "Total: ") + "$" + total;
+}
+
+function changeQty(id,delta){
+  let item = cart.find(i=>i.id===id);
+  if(!item) return;
+
+  item.quantity += delta;
+
+  if(item.quantity <= 0){
+    cart = cart.filter(i=>i.id !== id);
+  }
+
+  save();
+}
+
+function removeItem(id){
+  cart = cart.filter(i=>i.id !== id);
+  save();
+}
+
+function save(){
+  localStorage.setItem("cart",JSON.stringify(cart));
+  renderCart();
+}
+
+function checkout(){
+  let total = cart.reduce((sum,i)=>sum + (i.price * i.quantity),0);
+  localStorage.setItem("total", total);
+  window.location.href = "checkout.html";
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>

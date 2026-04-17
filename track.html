@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Track Order</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1a1a1a;
+padding:40px;
+border-radius:16px;
+width:400px;
+text-align:center;
+}
+
+h2{
+color:#ff8f17;
+}
+
+.item{
+margin:10px 0;
+padding:10px;
+background:#222;
+border-radius:8px;
+}
+
+.status{
+margin-top:20px;
+padding:10px;
+background:#25D366;
+border-radius:8px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Track Your Order</h2>
+
+<div id="orderInfo"></div>
+
+<div class="status">
+🚚 Order Status: Processing
+</div>
+
+</div>
+
+<script>
+
+/* Get Order ID from URL */
+
+let params = new URLSearchParams(window.location.search);
+let orderID = params.get("order");
+
+/* Get Order from storage */
+
+let order = JSON.parse(localStorage.getItem("lastOrder"));
+
+let box = document.getElementById("orderInfo");
+
+if(order && order.id === orderID){
+
+let products = "";
+
+order.cart.forEach(item=>{
+products += `<div class="item">${item.name} x${item.quantity}</div>`;
+});
+
+box.innerHTML = `
+<p><b>Order ID:</b> ${order.id}</p>
+<p><b>Name:</b> ${order.name}</p>
+<p><b>Total:</b> $${order.total}</p>
+<h3>Products:</h3>
+${products}
+`;
+
+}else{
+
+box.innerHTML = "<p>❌ Order not found</p>";
+
+}
+
+</script>
+
+</body>
+</html>

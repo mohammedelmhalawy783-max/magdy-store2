@@ -1,0 +1,617 @@
+
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Magdy Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== Body & Fonts ===== */
+body {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.95)),
+              url('images/back.jpeg');
+  background-size: cover;
+  background-attachment: fixed;
+  color: white;
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #1a1a1a;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0,0,0,.6);
+  animation: fadeSlide 1s ease;
+}
+
+/* ===== Headings ===== */
+h2 {
+  color: #ff8f17;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.gold-line {
+  height: 3px;
+  width: 150px;
+  margin: 0 auto 30px;
+  background: linear-gradient(90deg,transparent,#ff9b2f,transparent);
+  animation: goldMove 3s infinite;
+}
+
+/* ===== Sections ===== */
+.section {
+  margin-bottom: 25px;
+}
+
+/* ===== Inputs ===== */
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+/* ===== Order Summary ===== */
+.order-summary {
+  background: #222;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.order-summary .total {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffb347;
+  margin-top: 15px;
+}
+
+.order-summary .item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* ===== QR Code ===== */
+#qrcode {
+  margin: 20px auto;
+  padding: 15px;
+  background: #111;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+/* ===== Buttons ===== */
+button {
+  width: 100%;
+  padding: 14px;
+  background: #ff8f17;
+  border: none;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff9b2f;
+  transform: scale(1.05);
+}
+
+/* ===== Payment Icons ===== */
+.payment-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.payment-icons i {
+  font-size: 24px;
+  color: #ff8f17;
+}
+
+/* ===== Toast Notification ===== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff8f17;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 8px;
+  display: none;
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(0,0,0,.5);
+  z-index: 1000;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeSlide {
+  0% { opacity:0; transform: translateY(40px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+
+@keyframes goldMove {
+  0% { transform: translateX(-50px); }
+  50% { transform: translateX(50px); }
+  100% { transform: translateX(-50px); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px;
+    padding: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Checkout</h2>
+  <div class="gold-line"></div>
+
+  /* Order ID */
+  <div class="section">
+    <div>Order ID: <b id="order-id"></b></div>
+  </div>
+
+  /*Order Summary */
+  <div class="section order-summary" id="order-summary">
+    <div id="items-list"></div>
+    <div class="total">Total: $<span id="total-price">0</span></div>
+  </div>
+
+  <div class="section" id="qrcode"></div>
+
+  <form id="orderForm">
+    <div class="section">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Ahmed Mohammed" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="+201234567890" pattern="[0-9]{10,15}" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="example@mail.com" required>
+
+      <label for="address">Shipping Address</label>
+      <input type="text" id="address" placeholder="123 Street, City, Country" required>
+
+      <label for="payment">Payment Method</label>
+      <select id="payment" required>
+        <option value="">Select Payment</option>
+        <option>Cash on Delivery</option>
+        <option>Instapay</option>
+        <option>Vodafone Cash</option>
+      </select>
+      <div class="payment-icons">
+        <i class="fas fa-money-bill-wave"></i>
+        <i class="fas fa-mobile-alt"></i>
+        <i class="fas fa-wallet"></i>
+      </div>
+    </div>
+
+    <button type="submit">Confirm Order</button>
+  </form>
+</div>
+
+<div class="toast" id="toast">Order Sent Successfully!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== Cart & Order ===== */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+let products = "";
+
+/* Display items */
+let itemsList = document.getElementById("items-list");
+cart.forEach(item => {
+  total += item.price * item.quantity;
+  products += `${item.name} x${item.quantity} - $${item.price*item.quantity}\n`;
+  let div = document.createElement("div");
+  div.className = "item";
+  div.innerHTML = `<span>${item.name} x${item.quantity}</span><span>$${item.price*item.quantity}</span>`;
+  itemsList.appendChild(div);
+});
+
+document.getElementById("total-price").textContent = total.toFixed(2);
+
+/* Generate Order ID */
+let orderID = "ORD-" + Math.floor(Math.random()*1000000);
+document.getElementById("order-id").textContent = orderID;
+
+/* Generate QR Code */
+function generateQR(){
+  let orderLink = `${window.location.origin}/track.html?order=${orderID}`;
+  new QRCode(document.getElementById("qrcode"), {
+    text: orderLink,
+    width: 180,
+    height: 180
+  });
+}
+generateQR();
+
+/* Show Toast */
+function showToast(message){
+  let toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  setTimeout(()=>{ toast.style.display = "none"; }, 3000);
+}
+
+/* Form Submit */
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+  let address = document.getElementById("address").value;
+  let payment = document.getElementById("payment").value;
+
+  let message = `Order ID: ${orderID}%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Address: ${address}%0A
+Payment: ${payment}%0A
+--------------------%0A
+${products}--------------------%0A
+Total: $${total.toFixed(2)}`;
+
+  // Open WhatsApp
+  window.open(`https://wa.me/201142594611?text=${message}`);
+
+  // Save Order
+  localStorage.setItem("lastOrder", JSON.stringify({
+    id: orderID, name, phone, email, address, payment, total, cart
+  }));
+
+  // Clear Cart
+  localStorage.removeItem("cart");
+
+  // Show Toast
+  showToast("Order Sent Successfully!");
+});
+</script>
+</body>
+</html>-->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Magdy Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin:0;
+  font-family:'Cinzel', serif;
+  background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.95)), url('images/back.jpeg');
+  background-size: cover;
+  background-attachment: fixed;
+  color:white;
+}
+
+.container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #1a1a1a;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0,0,0,.6);
+}
+
+h2 {
+  color:#ff8f17;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.gold-line {
+  height:3px;
+  width:150px;
+  margin:0 auto 30px;
+  background:linear-gradient(90deg,transparent,#ff9b2f,transparent);
+  animation: goldMove 3s infinite;
+}
+
+.section { margin-bottom: 25px; }
+
+input, select {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:8px;
+  background:#222;
+  color:white;
+}
+
+label {
+  display:block;
+  margin-top:10px;
+  margin-bottom:5px;
+  font-weight:600;
+}
+
+button {
+  padding:14px 25px;
+  background:#ff8f17;
+  border:none;
+  font-weight:bold;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:20px;
+  transition:0.3s;
+}
+
+button:hover {
+  background:#ff9b2f;
+  transform:scale(1.05);
+}
+
+.step { display:none; animation: fadeSlide 0.5s ease; }
+.step.active { display:block; }
+
+.steps-indicator {
+  display:flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.steps-indicator div {
+  width:30%;
+  text-align:center;
+  padding:10px;
+  border-radius:8px;
+  background:#222;
+  color:#888;
+  font-weight:bold;
+}
+
+.steps-indicator div.active {
+  background:#ff8f17;
+  color:#fff;
+}
+
+.order-summary {
+  background:#222;
+  padding:20px;
+  border-radius:12px;
+}
+
+.order-summary .item {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+
+.order-summary .total {
+  font-size:18px;
+  font-weight:bold;
+  color:#ffb347;
+  margin-top:15px;
+}
+
+.qr-card {
+  margin:20px auto;
+  padding:20px;
+  background:linear-gradient(135deg,#1c1c1c,#111);
+  border-radius:16px;
+  border:2px solid #ff8f17;
+  width:fit-content;
+  text-align:center;
+  box-shadow:0 0 20px rgba(255,143,23,0.4);
+}
+
+.qr-card h3 {
+  color:#ffb347;
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.toast {
+  position: fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff8f17;
+  color:#fff;
+  padding:12px 25px;
+  border-radius:8px;
+  display:none;
+  font-weight:bold;
+  box-shadow:0 0 15px rgba(0,0,0,.5);
+  z-index:1000;
+}
+
+@keyframes fadeSlide { 0%{opacity:0; transform:translateY(40px);} 100%{opacity:1; transform:translateY(0);} }
+@keyframes goldMove { 0%{transform:translateX(-50px);} 50%{transform:translateX(50px);} 100%{transform:translateX(-50px);} }
+
+@media(max-width:768px){ .container{ margin:20px; padding:20px; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Checkout</h2>
+<div class="gold-line"></div>
+
+<div class="steps-indicator">
+  <div id="step-1-ind" class="active">Customer Info</div>
+  <div id="step-2-ind">Payment</div>
+  <div id="step-3-ind">Review</div>
+</div>
+
+<form id="checkoutForm">
+
+<div class="step active" id="step-1">
+  <label for="name">Full Name</label>
+  <input type="text" id="name" placeholder="Magdy Mohammed" required>
+  <label for="phone">Phone Number</label>
+  <input type="tel" id="phone" placeholder="+201234567890" pattern="[0-9]{10,15}" required>
+  <label for="email">Email Address</label>
+  <input type="email" id="email" placeholder="example@mail.com" required>
+  <label for="address">Shipping Address</label>
+  <input type="text" id="address" placeholder="123 Street, City, Country" required>
+  <button type="button" onclick="nextStep()">Next</button>
+</div>
+
+<div class="step" id="step-2">
+  <label for="payment">Payment Method</label>
+  <select id="payment" required>
+    <option value="">Select Payment</option>
+    <option>Cash on Delivery</option>
+    <option>Instapay</option>
+    <option>Vodafone Cash</option>
+  </select>
+  <div class="payment-icons">
+    <i class="fas fa-money-bill-wave"></i>
+    <i class="fas fa-mobile-alt"></i>
+    <i class="fas fa-wallet"></i>
+  </div>
+  <button type="button" onclick="prevStep()">Back</button>
+  <button type="button" onclick="nextStep()">Next</button>
+</div>
+
+<div class="step" id="step-3">
+  <div class="order-summary" id="order-summary"></div>
+  <div class="qr-card">
+    <h3>Scan to Track Your Order</h3>
+    <div id="qrcode"></div>
+  </div>
+  <button type="button" onclick="prevStep()">Back</button>
+  <button type="submit">Confirm Order</button>
+</div>
+
+</form>
+</div>
+
+<div class="toast" id="toast">Order Sent Successfully!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+let products = "";
+let orderID = "ORD-" + Math.floor(Math.random()*1000000);
+
+let currentStep = 1;
+function showStep(step){
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-'+step).classList.add('active');
+  document.querySelectorAll('.steps-indicator div').forEach((s,i)=>{ 
+    s.classList.toggle('active', i+1 === step);
+  });
+}
+
+function nextStep(){
+  if(currentStep===1){
+    if(!document.getElementById('name').checkValidity() || !document.getElementById('phone').checkValidity() || !document.getElementById('email').checkValidity() || !document.getElementById('address').checkValidity()){
+      alert("Please fill all fields correctly."); return;
+    }
+  }
+  if(currentStep===2){
+    if(!document.getElementById('payment').checkValidity()){ alert("Please select a payment method."); return; }
+    generateReview();
+  }
+  if(currentStep<3) currentStep++;
+  showStep(currentStep);
+}
+
+function prevStep(){ if(currentStep>1){ currentStep--; showStep(currentStep); }}
+
+function generateReview(){
+  total = 0; products="";
+  let summaryDiv = document.getElementById('order-summary');
+  summaryDiv.innerHTML = '';
+  cart.forEach(item=>{
+    total += item.price*item.quantity;
+    products += `${item.name} x${item.quantity} - $${item.price*item.quantity}\n`;
+    let div=document.createElement('div'); div.className='item';
+    div.innerHTML=`<span>${item.name} x${item.quantity}</span><span>$${item.price*item.quantity}</span>`;
+    summaryDiv.appendChild(div);
+  });
+  let totalDiv=document.createElement('div'); totalDiv.className='total';
+  totalDiv.textContent=`Total: $${total.toFixed(2)}`;
+  summaryDiv.appendChild(totalDiv);
+
+  // توليد QR بعد أن div ظاهر
+  setTimeout(()=>{
+    let qrContainer=document.getElementById('qrcode'); 
+    qrContainer.innerHTML='';
+    let orderLink=`${window.location.origin}/track.html?order=${orderID}`;
+    new QRCode(qrContainer, { 
+      text: orderLink, 
+      width:200, 
+      height:200, 
+      colorDark:"#000000", 
+      colorLight:"#ffffff", 
+      correctLevel:QRCode.CorrectLevel.H 
+    });
+  }, 100);
+}
+
+function showToast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>{ t.style.display='none'; },3000); }
+
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let name=document.getElementById('name').value;
+  let phone=document.getElementById('phone').value;
+  let email=document.getElementById('email').value;
+  let address=document.getElementById('address').value;
+  let payment=document.getElementById('payment').value;
+
+  let message = `Order ID: ${orderID}%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0APayment: ${payment}%0A--------------------%0A${products}--------------------%0ATotal: $${total.toFixed(2)}`;
+
+  window.open(`https://wa.me/201142594611?text=${message}`);
+  localStorage.setItem('lastOrder', JSON.stringify({id:orderID,name,phone,email,address,payment,total,cart}));
+  localStorage.removeItem('cart');
+  showToast("Order Sent Successfully!");
+});
+</script>
+
+</body>
+</html>
